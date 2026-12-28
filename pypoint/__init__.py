@@ -226,13 +226,21 @@ class Device:
     @property
     def device_info(self):
         """Info about device."""
+        hardware_version = self.device.get("hardware_version")
+        software_version = (self.device.get("firmware") or {}).get("installed")
+        model = "Point" if hardware_version is None else f"Point v{hardware_version}"
         return {
             "connections": {("mac", self.device["device_mac"])},
             "identifieres": self.device["device_id"],
             "manufacturer": "Minut",
-            "model": f"Point v{self.device['hardware_version']}",
+            "model": model,
             "name": self.device["description"],
-            "sw_version": self.device["firmware"]["installed"],
+            "hw_version": (
+                str(hardware_version) if hardware_version is not None else None
+            ),
+            "sw_version": (
+                str(software_version) if software_version is not None else None
+            ),
         }
 
     @property
