@@ -54,7 +54,10 @@ class PointSession:  # pylint: disable=too-many-instance-attributes
                 "value"
             ]
         url = MINUT_DEVICES_URL + f"/{device_id}/{sensor_uri}"
-        res = await self.auth.request(url, request_type="GET", data={"limit": 1})
+        try:
+            res = await self.auth.request(url, request_type="GET", data={"limit": 1})
+        except ClientResponseError:
+            return None
         if not res or not res.get("values"):
             return None
         return res.get("values")[-1].get("value")
